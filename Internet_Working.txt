@@ -1,0 +1,57 @@
+Step 1 - You Enter a URL on browser :
+
+(http://github.com/login) ---> It tells browser i want the resourse located at github.com, and I want to communicate using http
+- HTTP -> Proptocol
+- github.com -> Domain name
+- /login -> Path
+
+Step 2 - Browser Cache :
+
+The browser checks -> Do i have already known the IP address for github.com?
+   If yes -> It uses that cache value to login 
+   If No -> Then it ask to the DNS server
+(Caching avoids the unnecessary lookups & makes browsing faster)
+
+Step 3 - DNA Resolution : 
+
+- Humans like github.com
+- But Computers communicate with the IP addresses.... 140.22.456.489
+- It translates :
+      . github.com --> 140.46.114.464
+(Without DNS we need to memorize every IP address)
+
+Step 4 - Connection :
+
+- Now the browser knows the destination IP / address
+- It opens a network connection to that server
+- The url starts the http, the browser first establish a secure connection using the TLS before sending application data 
+
+Step 5 - HTTP Request :
+- Now the browser sends a request like 
+     </> http 
+       GET/http/1.1
+       HOST: github.com
+
+Step 6 - Load Balancer :
+
+- Larger companies dont have a single server, they have multiple servers.
+- The load balancer decides which server handle your request, which server has the less traffic.
+(This prevents the one server from becoming overload and improve availability)
+
+Step 7 - Application Server :
+
+- The selected server runs the application. 
+- If we visiting the homepage, it may need to: 
+       . check authintication
+       . load recent resoponses
+       . Fetch notifications
+       . Build the page or API resoponses
+
+Step 8 - Database
+
+- If information is needed, the application asks the database for data. 
+      . Application ---> Database
+
+Step 9 - Response
+- The server returns a http response to the client or user 
+      . http/1.1 200 ok 
